@@ -1,0 +1,80 @@
+%-------------------------
+% Career-forge default cover-letter template
+% Matches the resume header styling for a consistent personal brand.
+% Placeholders are marked <LIKE_THIS>; the typesetter agent replaces them.
+% Keep to ONE page.
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[empty]{fullpage}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage{parskip}
+\input{glyphtounicode}
+
+% Margins (match resume)
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\pdfgentounicode=1
+
+\begin{document}
+\pagestyle{empty}
+
+%----------HEADING (mirrors the resume)----------
+\begin{center}
+    \textbf{\Huge \scshape <NAME>} \\ \vspace{2pt}
+    \small <TITLE_LINE, matching the target role> \\ \vspace{2pt}
+    \small <PHONE> $|$ \href{mailto:<EMAIL>}{\underline{<EMAIL>}} $|$
+    <CITY, COUNTRY> $|$
+    \href{https://linkedin.com/in/<HANDLE>}{\underline{linkedin.com/in/<HANDLE>}}
+\end{center}
+
+\vspace{10pt}
+
+<DATE, e.g., July 31, 2026>
+
+\vspace{6pt}
+
+<HIRING MANAGER NAME / "Hiring Team"> \\
+<COMPANY> \\
+<COMPANY CITY, COUNTRY>
+
+\vspace{10pt}
+
+Dear <HIRING MANAGER NAME / Hiring Team>,
+
+\vspace{6pt}
+
+% Opening: a role- and company-specific hook. Why THIS company, why now.
+<OPENING PARAGRAPH>
+
+\vspace{6pt}
+
+% Body 1: the single most relevant achievement from the profile, quantified,
+% mapped to what the job description asks for.
+<BODY PARAGRAPH 1>
+
+\vspace{6pt}
+
+% Body 2: a second proof point (breadth, leadership, or domain fit); mirror the
+% job's language.
+<BODY PARAGRAPH 2>
+
+\vspace{6pt}
+
+% Close: confident call to action.
+<CLOSING PARAGRAPH>
+
+\vspace{10pt}
+
+Sincerely, \\
+<NAME>
+
+\end{document}

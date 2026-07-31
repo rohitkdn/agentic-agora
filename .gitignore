@@ -1,0 +1,10 @@
+# Local, machine-specific Claude Code settings (marketplace root and any plugin)
+.claude/settings.local.json
+plugins/*/.claude/settings.local.json
+
+# macOS
+.DS_Store
+
+# career-forge runtime data store (if it ever lands in-repo as a fallback)
+career-forge-data/
+plugins/*/career-forge-data/

@@ -1,0 +1,28 @@
+---
+description: career-forge — agentic job-hunt skills (resume, cover letter, ATS, hiring panel, recruiter replies, interview intros). Activate when the user works on job-search documents or interview prep.
+alwaysApply: false
+---
+
+# career-forge
+
+Job-hunt plugin in this marketplace. The canonical index of capabilities, agents, memory,
+and rules is [`AGENTS.md`](../../AGENTS.md) at the repo root — read it first.
+
+To perform a capability, follow the matching skill's `SKILL.md` under
+`plugins/career-forge/skills/`:
+
+- Build a resume → `resume-architect`
+- Write a cover letter → `cover-letter-architect`
+- Tailor to a JD → `resume-optimizer` / `cover-letter-optimizer`
+- ATS score a document → `ats-review`
+- Multi-persona review → `hiring-panel-reviewer`
+- Save recruiter logistics → `recruiter-brief`
+- Draft an email/message → `message-composer`
+- Profile the user's voice → `voiceprint`
+- Interview intro script → `intro-script`
+
+Global agents (`plugins/career-forge/agents/*.md`): `ghostwriter` (de-AI voice),
+`typesetter` (LaTeX→PDF), `ats-reviewer` (ATS scoring), `panelist` (persona review).
+
+Honor the cross-cutting rules in `AGENTS.md`: honesty stance, render gate, canonical base
+profile, and drafts-not-sends.

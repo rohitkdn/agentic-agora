@@ -1,0 +1,25 @@
+{
+  "name": "rohitkdn-agentic-agora",
+  "owner": {
+    "name": "Rohit Kadiyan",
+    "email": "rohit.kadiyan10@gmail.com"
+  },
+  "metadata": {
+    "description": "Multi-harness agentic plugin marketplace. Current plugins: career-forge (job-hunt toolkit).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "career-forge",
+      "source": "./plugins/career-forge",
+      "description": "Job-hunt skills with global ghostwriter/typesetter/ats-reviewer/panelist agents. Cursor consumes via AGENTS.md and .cursor/rules/career-forge.mdc.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Rohit Kadiyan",
+        "email": "rohit.kadiyan10@gmail.com"
+      },
+      "license": "MIT",
+      "category": "career"
+    }
+  ]
+}

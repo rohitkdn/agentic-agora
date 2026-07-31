@@ -1,0 +1,174 @@
+%-------------------------
+% Career-forge default resume template
+% Base: Jake Gutierrez / sb2nov (MIT), adapted
+% Placeholders are marked <LIKE_THIS>; the typesetter agent replaces them.
+% Repeat the marked blocks as needed. Fit the user's chosen page count (default 2 pages).
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% ATS-parsable PDF
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape <NAME>} \\ \vspace{1pt}
+    \small <TITLE_LINE: use a comma or colon separator, never an em dash. e.g., Senior Software Engineer, Backend \& Platform Engineering> \\ \vspace{1pt}
+    \small <PHONE> $|$ \href{mailto:<EMAIL>}{\underline{<EMAIL>}} $|$
+    <CITY, COUNTRY> $|$
+    \href{https://linkedin.com/in/<HANDLE>}{\underline{linkedin.com/in/<HANDLE>}}
+\end{center}
+
+%-----------SUMMARY-----------
+\section{Summary}
+\small{<3--4 line thesis-framed summary with 2--3 \textbf{bolded} headline metrics.>}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {<Company>}{<Mon YYYY -- Mon YYYY / Present>}
+      {<Short role subtitle: keep brief to avoid clipping the date column>}{<City, Country>}
+
+      % Heading = "<Name>: <Descriptor>" with a COLON, never an em dash
+      % (e.g., "Gandalf: Incident Management Platform"). Optionally prefix the
+      % function's unit of work: "Program: <Name>: <Descriptor>".
+      \resumeProjectHeading
+          {\textbf{<Name>: <Short Descriptor>} \emph{(sole owner, if true)}}{}
+          \resumeItemListStart
+            \resumeItem{<Outcome-first bullet with \textbf{bolded metric}.>} % TODO: <missing metric>
+            \resumeItem{<Implementation/architecture bullet.>}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Team \& Org Contributions}}{}
+          \resumeItemListStart
+            \resumeItem{<CI/CD, mentorship, on-call, cross-team work.>}
+          \resumeItemListEnd
+
+    % Insert \vspace{6pt} before every company subheading after the first.
+    \vspace{6pt}
+    \resumeSubheading
+      {<Previous Company>}{<Dates>}
+      {<Short role subtitle>}{<City, Country>}
+      \resumeItemListStart
+        \resumeItem{<1--2 bullets for older roles.>}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{<Side Projects / Additional Initiatives> \textnormal{\small(personal time; adoption context)}}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{<Project>} $|$ \emph{<Tech stack>}}{<Year>}
+          \resumeItemListStart
+            \resumeItem{<Outcome-first bullet with adoption evidence.>}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{<Skills section title per function, e.g., Technical Skills / Core Competencies \& Tools>}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{<Category 1 per function>}{: <...>} \\
+     \textbf{<Category 2>}{: <...>} \\
+     \textbf{<Category 3>}{: <...>} \\
+     \textbf{<Category 4>}{: <...>} \\
+     \textbf{Domains}{: <...>}
+     % Engineering example: Languages / Backend / Data & Messaging / Cloud & Infrastructure / Observability & Quality
+     % HR example: HRIS & ATS Tools / Talent Programs / Compliance / People Analytics
+     % Analyst example: Query & BI Tools / Statistics & Experimentation / Data Platforms
+    }}
+ \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {<University>}{<YYYY -- YYYY>}
+      {<Degree, Major>}{<City, State>}
+    \resumeSubheading
+      {<School>}{<YYYY -- YYYY>}
+      {<Level, e.g., Senior Secondary>}{<City, State>}
+  \resumeSubHeadingListEnd
+
+\end{document}
