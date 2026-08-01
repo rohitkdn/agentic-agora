@@ -1,7 +1,7 @@
 {
   "name": "career-forge",
   "version": "0.1.0",
-  "description": "Agentic job-hunt plugin: build and tailor resumes & cover letters, score ATS compatibility, run a multi-persona hiring-panel review, capture a recruiter brief, draft recruiter emails/messages, profile your writing voice, and script interview intros, plus a standalone humanize pass. Eleven skills backed by global agents — ghostwriter (de-AI voice), typesetter (LaTeX→PDF), ats-reviewer (ATS scoring), and panelist (persona review).",
+  "description": "Agentic job-hunt plugin: build and tailor resumes & cover letters, score ATS compatibility, run a multi-persona hiring-panel review, capture a recruiter brief, draft recruiter emails/messages, answer application-form and screening questions, profile your writing voice, and script interview intros, plus a standalone humanize pass. Twelve skills backed by global agents — ghostwriter (de-AI voice), typesetter (LaTeX→PDF), ats-reviewer (ATS scoring), and panelist (persona review).",
   "author": {
     "name": "Rohit Kadiyan",
     "email": "rohit.kadiyan10@gmail.com"

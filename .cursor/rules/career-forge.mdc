@@ -18,6 +18,7 @@ To perform a capability, follow the matching skill's `SKILL.md` under
 - Multi-persona review → `hiring-panel-reviewer`
 - Save recruiter logistics → `recruiter-brief`
 - Draft an email/message → `message-composer`
+- Answer application-form / questionnaire questions → `question-answerer`
 - Profile the user's voice → `voiceprint`
 - Interview intro script → `intro-script`
 

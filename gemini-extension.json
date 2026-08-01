@@ -1,6 +1,6 @@
 {
   "name": "rohitkdn-agentic-agora",
   "version": "0.1.0",
-  "description": "Multi-harness agentic plugin marketplace. Current plugins: career-forge — a job-hunt toolkit (resume, cover letter, ATS, hiring panel, recruiter replies, interview intros). Native to Claude Code; also consumable by Codex CLI, Cursor, OpenCode, Gemini CLI, and GitHub Copilot.",
+  "description": "Multi-harness agentic plugin marketplace. Current plugins: career-forge — a job-hunt toolkit (resume, cover letter, ATS, hiring panel, recruiter replies, application answers, interview intros). Native to Claude Code; also consumable by Codex CLI, Cursor, OpenCode, Gemini CLI, and GitHub Copilot.",
   "contextFileName": "AGENTS.md"
 }

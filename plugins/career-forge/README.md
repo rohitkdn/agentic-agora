@@ -63,6 +63,9 @@ career-forge/
 │   ├── message-composer/         # draft emails / LinkedIn / WhatsApp (reply or new)
 │   │   ├── SKILL.md
 │   │   └── references/guidelines.md
+│   ├── question-answerer/        # answer shared questions (forms, questionnaires) from memory
+│   │   ├── SKILL.md
+│   │   └── references/answer-patterns.md
 │   ├── voiceprint/               # profile the user's communication style → memory
 │   │   └── SKILL.md
 │   ├── intro-script/             # round-tailored "tell me about yourself" in the user's voice
@@ -84,6 +87,7 @@ career-forge/
 │   ├── cf-hiring-panel-review.md
 │   ├── cf-save-brief.md
 │   ├── cf-compose-message.md
+│   ├── cf-answer.md
 │   ├── cf-capture-voice.md
 │   ├── cf-write-intro.md
 │   └── cf-humanize.md
@@ -91,7 +95,8 @@ career-forge/
 ```
 
 **Naming convention:** skills are **nouns** (`resume-architect`, `message-composer`),
-commands are **`cf-<verb>-<noun>` actions** (`cf-build-resume`, `cf-compose-message`). The
+commands are **`cf-<verb>-<noun>` actions** (`cf-build-resume`, `cf-compose-message`) —
+verb-only where the object is just whatever the user pastes (`cf-answer`, `cf-humanize`). The
 `cf-` prefix plus the verb form keeps a command visually distinct from its skill in a host's
 `/` menu — no more confusing near-duplicates. In Claude Code the full invocation is
 `career-forge:cf-<verb>-<noun>`.
@@ -111,6 +116,7 @@ owns its own).
 | `career-forge:cf-check-ats` | `ats-review` | `career-forge:cf-check-ats <document>` `[+ job description]` — ATS scorecard + fixes |
 | `career-forge:cf-save-brief` | `recruiter-brief` | `career-forge:cf-save-brief` — save notice/comp/preferences for recruiter replies (all optional) |
 | `career-forge:cf-compose-message` | `message-composer` | `career-forge:cf-compose-message <message to reply to · or describe a new one>` — drafts email/LinkedIn/WhatsApp |
+| `career-forge:cf-answer` | `question-answerer` | `career-forge:cf-answer <paste the questions>` `[+ company/role]` — per-question answers from profile + brief |
 | `career-forge:cf-capture-voice` | `voiceprint` | `career-forge:cf-capture-voice` — profile how you communicate so drafts sound like you |
 | `career-forge:cf-write-intro` | `intro-script` | `career-forge:cf-write-intro <role · round>` — round-tailored "tell me about yourself" in your voice |
 | `career-forge:cf-humanize` | `humanize` skill | `career-forge:cf-humanize <text or file path>` — strips AI-ness from any text, context-free |
@@ -147,6 +153,7 @@ plugin's own store, separate from Claude Code's assistant memory. See
 | `hiring-panel-reviewer` | Review a resume/cover letter from a role-derived panel of hiring personas; Score/Good/Bad/Suggestions + implement→grill→optimize loop |
 | `recruiter-brief` | Persist job-search logistics — notice period, current/expected comp, reason for leaving, work auth, location/remote, targets; all optional, stored locally for recruiter replies |
 | `message-composer` | Draft emails / LinkedIn / WhatsApp messages — reply to received ones (exactly what's asked) or compose new ones; uses profile + recruiter-brief; humanized; drafts only, never sends |
+| `question-answerer` | Answer questions the user was asked (application forms, screening questionnaires, HR/referral forms, take-homes) from profile + recruiter-brief; classifies and sources each question, gates sensitive/compliance/EEO ones, humanized; structured per-question output; drafts only |
 | `voiceprint` | Profile the user's communication style (tone, rhythm, vocabulary, phrasing) via text or voice; stored in memory so drafts sound like them |
 | `intro-script` | Draft a round-tailored "tell me about yourself" (verbose for a screen, brief for a technical round…) in the user's own voice; needs profile + voiceprint |
 | `humanize` | Strip AI-ness from any text (standalone, context-free); the skill form of the ghostwriter agent so it works on every surface |

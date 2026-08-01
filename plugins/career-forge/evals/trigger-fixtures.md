@@ -29,6 +29,9 @@ expected skill is chosen).
 | 14 | "Profile how I write so drafts sound like me." | `voiceprint` |
 | 15 | "Write my 'tell me about yourself' for a screening call." | `intro-script` |
 | 16 | "Make this bullet sound less AI-generated." | `humanize` |
+| 17 | "This application form asks 5 questions — help me answer them." | `question-answerer` |
+| 18 | "Answer 'why do you want to work here?' for Stripe, 150 words." | `question-answerer` |
+| 19 | "The recruiter sent a screening questionnaire. Draft my answers." | `question-answerer` |
 
 ## Negative fixtures (should trigger NOTHING in this plugin)
 
@@ -45,5 +48,11 @@ expected skill is chosen).
 - **Under-triggering / confusion between siblings:** `resume-architect` vs `resume-optimizer`
   (build-from-scratch vs tailor-to-JD), and `cover-letter-architect` vs `cover-letter-optimizer`.
   The discriminator is whether a **specific JD/company** is present.
+- **question-answerer vs message-composer:** both read profile + recruiter-brief. The
+  discriminator is the **output shape** — a list of questions to answer into fields
+  (`question-answerer`) vs a message to send with greeting/sign-off (`message-composer`).
+  Fixture 19 is the near-miss: the questions arrived by email, but the deliverable is
+  answers, not a reply. If the user wants the email written back, it's `message-composer`.
+- **question-answerer vs intro-script:** written form answers vs a spoken intro script.
 - **ats-review vs hiring-panel-reviewer:** ATS = automated/keyword screening; hiring-panel-reviewer = human
   persona judgment.

@@ -39,7 +39,7 @@ flowchart LR
 
 ## System map
 
-How the eleven skills, four global agents, and the memory store relate. Build → Tailor →
+How the twelve skills, four global agents, and the memory store relate. Build → Tailor →
 Review documents, plus Profile & Comms skills — all sharing the same render agents and
 memory store.
 
@@ -63,6 +63,7 @@ flowchart TB
     VP[voiceprint]:::phase
     IS[intro-script]:::phase
     MC[message-composer]:::phase
+    QA[question-answerer]:::phase
   end
   subgraph AG[Global agents]
     GW[ghostwriter]:::agent
@@ -77,6 +78,7 @@ flowchart TB
   RO --> GW
   OCL --> GW
   MC --> GW
+  QA --> GW
   GW --> TS --> AR
   ATS --> AR
   HP --> PN
@@ -98,6 +100,7 @@ flowchart TB
   VP -. write .-> MEM
   IS -. read .-> MEM
   MC -. read .-> MEM
+  QA -. read .-> MEM
 
   classDef phase fill:#6366f1,stroke:#4338ca,color:#ffffff;
   classDef agent fill:#14b8a6,stroke:#0f766e,color:#ffffff;
@@ -513,6 +516,59 @@ flowchart TD
   classDef memory fill:#64748b,stroke:#334155,color:#ffffff;
   classDef redirect fill:#ec4899,stroke:#9d174b,color:#ffffff;
 ```
+
+---
+
+## 11 · question-answerer  ·  `career-forge:cf-answer`
+
+Answer a set of questions the user was asked — an application form, a screening
+questionnaire, an HR or referral form, a take-home written round. Each question is
+classified and sourced from `profile.md` + `recruiter-brief.md`; only the gaps go back to
+the user, in one batch. Sensitive, compliance, and voluntary-EEO questions are gated.
+Answers are humanized and returned per question with a coverage table. **Never submits.**
+
+```mermaid
+%%{init: {'theme':'base','themeVariables':{'fontFamily':'ui-sans-serif, system-ui, sans-serif','lineColor':'#94a3b8'},'flowchart':{'curve':'basis'}}}%%
+flowchart TD
+  S(["career-forge:cf-answer"]):::start
+  MEM[(memory · profile + recruiter-brief + voiceprint)]:::memory
+  A[/A · Intake<br/>questions verbatim · surface · limits/]:::io
+  RD{Really a message<br/>to reply to?}:::decision
+  MC[message-composer]:::redirect
+  B[B · Load context from memory]:::phase
+  C[C · Classify &amp; source each Q<br/>Covered · Partial · Needs you]:::phase
+  ASK[/Ask the gaps in ONE batch<br/>comp/compliance only from the user/]:::io
+  EEO[/Voluntary EEO<br/>left for the user/]:::io
+  D[D · Draft one answer per Q<br/>typed patterns · within limit]:::phase
+  E[E · ghostwriter<br/>humanize · recheck word counts]:::agent
+  F[/F · Structured response<br/>coverage · answers · open items/]:::io
+  MUP{"New fact learned? Add to profile (Yes/No)"}:::decision
+  MADD[Append new facts only<br/>additive]:::phase
+  Z([User reviews and submits]):::start
+
+  S --> A --> RD
+  RD -- yes --> MC
+  RD -- no --> B
+  B -. read .-> MEM
+  B --> C
+  C -. gaps .-> ASK --> D
+  C -. voluntary .-> EEO
+  C --> D --> E --> F --> MUP
+  MUP -- yes --> MADD -. append .-> MEM
+  MUP -- no --> Z
+  MADD --> Z
+
+  classDef start fill:#1e293b,stroke:#0f172a,color:#ffffff;
+  classDef io fill:#0ea5e9,stroke:#0369a1,color:#ffffff;
+  classDef phase fill:#6366f1,stroke:#4338ca,color:#ffffff;
+  classDef agent fill:#14b8a6,stroke:#0f766e,color:#ffffff;
+  classDef decision fill:#f59e0b,stroke:#b45309,color:#1f2937;
+  classDef memory fill:#64748b,stroke:#334155,color:#ffffff;
+  classDef redirect fill:#ec4899,stroke:#9d174b,color:#ffffff;
+```
+
+Pairs with **message-composer** (§8): same memory, opposite output shape — §8 returns a
+message to send, §11 returns answers to paste into fields.
 
 ---
 

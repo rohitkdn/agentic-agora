@@ -3,7 +3,7 @@
   "plugins": [
     {
       "name": "career-forge",
-      "description": "Job-hunt skills (resume, cover letter, ATS, hiring panel, recruiter replies, interview intros) with global ghostwriter/typesetter/ats-reviewer/panelist agents.",
+      "description": "Job-hunt skills (resume, cover letter, ATS, hiring panel, recruiter replies, application answers, interview intros) with global ghostwriter/typesetter/ats-reviewer/panelist agents.",
       "source": {
         "source": "local",
         "path": "./plugins/career-forge"

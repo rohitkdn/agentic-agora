@@ -8,7 +8,7 @@ CLI, GitHub Copilot). The canonical context file is [`AGENTS.md`](AGENTS.md).
 
 | Plugin | What it does |
 |--------|--------------|
-| [career-forge](plugins/career-forge) | Job-hunt toolkit: build/tailor resumes & cover letters, ATS scoring, hiring-panel review, recruiter-brief, message drafting, voiceprint, and interview intro scripts. |
+| [career-forge](plugins/career-forge) | Job-hunt toolkit: build/tailor resumes & cover letters, ATS scoring, hiring-panel review, recruiter-brief, message drafting, application answers, voiceprint, and interview intro scripts. |
 
 ## Install (multi-harness)
 

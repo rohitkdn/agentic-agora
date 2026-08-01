@@ -3,8 +3,8 @@
 A portable marketplace of agentic plugins, authored once as Markdown and consumable across
 six AI coding harnesses (Claude Code, Codex CLI, Cursor, OpenCode, Gemini CLI, GitHub
 Copilot). **Current plugins:** [`career-forge`](plugins/career-forge) — a job-hunt toolkit
-(resumes, cover letters, ATS scoring, hiring-panel review, recruiter replies, voiceprint,
-interview intros).
+(resumes, cover letters, ATS scoring, hiring-panel review, recruiter replies, application
+answers, voiceprint, interview intros).
 
 **This file is the canonical context file.** Codex CLI, OpenCode, Cursor, and GitHub
 Copilot read it directly. Claude Code reads it via `CLAUDE.md` (a symlink to this file) and
@@ -52,6 +52,7 @@ Each is a folder under `plugins/career-forge/skills/<name>/SKILL.md`. To use one
 | [hiring-panel-reviewer](plugins/career-forge/skills/hiring-panel-reviewer/SKILL.md) | Multi-persona review (Score/Good/Bad/Suggestions) + implement loop | `career-forge:cf-hiring-panel-review` |
 | [recruiter-brief](plugins/career-forge/skills/recruiter-brief/SKILL.md) | Persist notice/comp/preferences for recruiter replies | `career-forge:cf-save-brief` |
 | [message-composer](plugins/career-forge/skills/message-composer/SKILL.md) | Draft emails / LinkedIn / WhatsApp (reply or new) | `career-forge:cf-compose-message` |
+| [question-answerer](plugins/career-forge/skills/question-answerer/SKILL.md) | Answer shared questions (application forms, questionnaires) from profile + brief | `career-forge:cf-answer` |
 | [voiceprint](plugins/career-forge/skills/voiceprint/SKILL.md) | Profile the user's communication style → memory | `career-forge:cf-capture-voice` |
 | [intro-script](plugins/career-forge/skills/intro-script/SKILL.md) | Round-tailored "tell me about yourself" in the user's voice | `career-forge:cf-write-intro` |
 | [humanize](plugins/career-forge/skills/humanize/SKILL.md) | Strip AI-ness from any text (standalone; same ruleset as the ghostwriter agent) | `career-forge:cf-humanize` |
@@ -85,7 +86,8 @@ Persists to `~/.career-forge/` (fallback `./career-forge-data/`): `profile.md`,
 - **Render gate** — nothing compiles until the user gives an explicit go-ahead.
 - **Base profile is canonical** — optimize flows write tailored variants to `outputs/` and
   only ever *append* to `profile.md`, never rewrite it.
-- **Drafts, not sends** — `message-composer` returns drafts; it never sends anything.
+- **Drafts, not sends** — `message-composer` and `question-answerer` return drafts; nothing
+  is ever sent or submitted.
 
 The document skills share one render sequence — see the
 [render pipeline contract](plugins/career-forge/docs/pipeline.md) (gate → ghostwriter →

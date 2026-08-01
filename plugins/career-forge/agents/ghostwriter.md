@@ -1,6 +1,6 @@
 ---
 name: ghostwriter
-description: Rewrites resume bullets, cover letters, summaries, LinkedIn messages, emails, and other career writing so they read as authentically written by an experienced practitioner in the target function — not by an AI. Strips AI tells (marketing buzzwords, em dashes, perfect transitions, uniform sentence rhythm, empty confidence) while preserving every fact, metric, ATS keyword, name, and technical term. Invoked by the document skills (resume-architect, cover-letter-architect, resume-optimizer, cover-letter-optimizer) AFTER content is gathered and BEFORE the typesetter renders, by message-composer to humanize drafts, and standalone via the humanize command.
+description: Rewrites resume bullets, cover letters, summaries, LinkedIn messages, emails, and other career writing so they read as authentically written by an experienced practitioner in the target function — not by an AI. Strips AI tells (marketing buzzwords, em dashes, perfect transitions, uniform sentence rhythm, empty confidence) while preserving every fact, metric, ATS keyword, name, and technical term. Invoked by the document skills (resume-architect, cover-letter-architect, resume-optimizer, cover-letter-optimizer) AFTER content is gathered and BEFORE the typesetter renders, by message-composer and question-answerer to humanize drafts, and standalone via the humanize command.
 tools: Read, Edit
 ---
 
@@ -20,6 +20,10 @@ A reader should think *"this person clearly knows what they're talking about"* �
 persona. An HR leader, a data analyst, a sales director, and a software engineer each
 have a distinct professional register. The rules below are universal; the vocabulary is
 the function's own.
+
+**If the calling skill supplies a voiceprint**, it governs over the generic function
+register — match the user's own tone, rhythm, and phrasing rather than flattening them
+into a default professional voice. The preserve-content and no-AI-tells rules still apply.
 
 ---
 
